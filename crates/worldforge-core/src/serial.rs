@@ -10,18 +10,18 @@ use std::fmt;
 pub fn to_cbor<T: Serialize>(value: &T) -> Result<Vec<u8>, SerialError> {
     let mut buf = Vec::new();
     ciborium::into_writer(value, &mut buf)
-        .map_err(|e| SerialError(format!("CBOR serialize: {}", e)))?;
+        .map_err(|e| SerialError(format!("CBOR serialize: {e}")))?;
     Ok(buf)
 }
 
 /// Deserialize a value from CBOR bytes.
 pub fn from_cbor<T: DeserializeOwned>(data: &[u8]) -> Result<T, SerialError> {
-    ciborium::from_reader(data).map_err(|e| SerialError(format!("CBOR deserialize: {}", e)))
+    ciborium::from_reader(data).map_err(|e| SerialError(format!("CBOR deserialize: {e}")))
 }
 
 /// Serialize a value to JSON bytes (for human-readable output).
 pub fn to_json<T: Serialize>(value: &T) -> Result<Vec<u8>, SerialError> {
-    serde_json::to_vec_pretty(value).map_err(|e| SerialError(format!("JSON serialize: {}", e)))
+    serde_json::to_vec_pretty(value).map_err(|e| SerialError(format!("JSON serialize: {e}")))
 }
 
 /// Errors from serialization operations.
