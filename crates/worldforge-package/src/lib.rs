@@ -55,7 +55,7 @@ pub fn build_package(world_dir: &Path, output: &Path) -> Result<PackageInfo, Wor
     let output_file = std::fs::File::create(output).map_err(|e| {
         WorldForgeError::new(
             ErrorCode::PackageBuildFailed,
-            format!("cannot create output file: {}", e),
+            format!("cannot create output file: {e}"),
         )
     })?;
 
@@ -78,7 +78,7 @@ pub fn build_package(world_dir: &Path, output: &Path) -> Result<PackageInfo, Wor
             .map_err(|e| {
                 WorldForgeError::new(
                     ErrorCode::PackageBuildFailed,
-                    format!("failed to add {} to archive: {}", rel_path, e),
+                    format!("failed to add {rel_path} to archive: {e}"),
                 )
             })?;
 
@@ -97,7 +97,7 @@ pub fn build_package(world_dir: &Path, output: &Path) -> Result<PackageInfo, Wor
     archive.finish().map_err(|e| {
         WorldForgeError::new(
             ErrorCode::PackageBuildFailed,
-            format!("failed to finalize archive: {}", e),
+            format!("failed to finalize archive: {e}"),
         )
     })?;
 
@@ -124,7 +124,7 @@ pub fn inspect_package(package_path: &Path) -> Result<PackageInfo, WorldForgeErr
     let file = std::fs::File::open(package_path).map_err(|e| {
         WorldForgeError::new(
             ErrorCode::PackageInvalid,
-            format!("cannot open package: {}", e),
+            format!("cannot open package: {e}"),
         )
     })?;
 
@@ -142,13 +142,13 @@ pub fn inspect_package(package_path: &Path) -> Result<PackageInfo, WorldForgeErr
     for entry_result in archive.entries().map_err(|e| {
         WorldForgeError::new(
             ErrorCode::PackageInvalid,
-            format!("cannot read archive: {}", e),
+            format!("cannot read archive: {e}"),
         )
     })? {
         let mut entry = entry_result.map_err(|e| {
             WorldForgeError::new(
                 ErrorCode::PackageInvalid,
-                format!("corrupt archive entry: {}", e),
+                format!("corrupt archive entry: {e}"),
             )
         })?;
 
@@ -180,10 +180,7 @@ pub fn inspect_package(package_path: &Path) -> Result<PackageInfo, WorldForgeErr
 
         let mut data = Vec::new();
         std::io::Read::read_to_end(&mut entry, &mut data).map_err(|e| {
-            WorldForgeError::new(
-                ErrorCode::PackageInvalid,
-                format!("cannot read entry: {}", e),
-            )
+            WorldForgeError::new(ErrorCode::PackageInvalid, format!("cannot read entry: {e}"))
         })?;
 
         // Parse manifest if found

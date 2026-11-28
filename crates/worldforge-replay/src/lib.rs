@@ -76,7 +76,7 @@ impl ReplayArtifact {
         worldforge_core::serial::from_cbor(data).map_err(|e| {
             worldforge_core::error::WorldForgeError::new(
                 worldforge_core::error::ErrorCode::ReplayFormatInvalid,
-                format!("failed to deserialize replay: {}", e),
+                format!("failed to deserialize replay: {e}"),
             )
         })
     }
@@ -90,7 +90,7 @@ impl ReplayArtifact {
         std::fs::write(path, &data).map_err(|e| {
             worldforge_core::error::WorldForgeError::new(
                 worldforge_core::error::ErrorCode::ReplayFormatInvalid,
-                format!("failed to write replay: {}", e),
+                format!("failed to write replay: {e}"),
             )
         })
     }
@@ -100,7 +100,7 @@ impl ReplayArtifact {
         let data = std::fs::read(path).map_err(|e| {
             worldforge_core::error::WorldForgeError::new(
                 worldforge_core::error::ErrorCode::ReplayFormatInvalid,
-                format!("failed to read replay: {}", e),
+                format!("failed to read replay: {e}"),
             )
         })?;
         Self::from_cbor(&data)

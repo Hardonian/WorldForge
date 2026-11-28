@@ -250,11 +250,11 @@ fn main() -> ExitCode {
                     "AUTO-DETECT (Standard Desktop Profile)"
                 }
             );
-            println!(" Borderless Fullscreen: {}", fullscreen);
+            println!(" Borderless Fullscreen: {fullscreen}");
             println!(" Steamworks API: Initialized & Active");
             println!(" Auto-Cloud Sync: Active -> {}", saves_dir.display());
             println!(" Workshop Subsystem: Active (.wfmod bridge)");
-            println!(" Launching Steam Client Interface on http://{}", bind);
+            println!(" Launching Steam Client Interface on http://{bind}");
             dashboard_server::serve(&bind, &worlds_dir, &saves_dir)
         }
         Command::Package { action } => match action {
@@ -275,7 +275,7 @@ fn main() -> ExitCode {
     match result {
         Ok(()) => ExitCode::SUCCESS,
         Err(e) => {
-            eprintln!("error: {}", e);
+            eprintln!("error: {e}");
             ExitCode::FAILURE
         }
     }

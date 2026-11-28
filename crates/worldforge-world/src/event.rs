@@ -206,7 +206,7 @@ impl SimulationEvent {
                 resource,
                 amount,
             } => {
-                format!("{}: produced {} {}", entity, amount, resource)
+                format!("{entity}: produced {amount} {resource}")
             }
             EventType::ResourceTransferred {
                 from,
@@ -214,7 +214,7 @@ impl SimulationEvent {
                 resource,
                 amount,
             } => {
-                format!("{} → {}: {} {}", from, to, amount, resource)
+                format!("{from} → {to}: {amount} {resource}")
             }
             EventType::InventoryShortage {
                 entity,
@@ -223,8 +223,7 @@ impl SimulationEvent {
                 available,
             } => {
                 format!(
-                    "SHORTAGE at {}: {} needs {}, has {}",
-                    entity, resource, needed, available
+                    "SHORTAGE at {entity}: {resource} needs {needed}, has {available}"
                 )
             }
             EventType::PriceChanged {
@@ -232,22 +231,21 @@ impl SimulationEvent {
                 old_price,
                 new_price,
             } => {
-                format!("{} price: {} → {}", resource, old_price, new_price)
+                format!("{resource} price: {old_price} → {new_price}")
             }
             EventType::CapacityChanged {
                 entity,
                 old_capacity,
                 new_capacity,
             } => {
-                format!("{} capacity: {} → {}", entity, old_capacity, new_capacity)
+                format!("{entity} capacity: {old_capacity} → {new_capacity}")
             }
             EventType::PlayerCapacityChanged {
                 entity,
                 old_capacity,
                 new_capacity,
             } => format!(
-                "{} capacity: {} → {} (player decision)",
-                entity, old_capacity, new_capacity
+                "{entity} capacity: {old_capacity} → {new_capacity} (player decision)"
             ),
             EventType::BuildingConstructed {
                 building,
@@ -307,10 +305,10 @@ impl SimulationEvent {
                 }
             ),
             EventType::ObjectiveUpdated { objective, status } => {
-                format!("objective '{}': {}", objective, status)
+                format!("objective '{objective}': {status}")
             }
             EventType::SimulationDegraded { reason } => {
-                format!("DEGRADED: {}", reason)
+                format!("DEGRADED: {reason}")
             }
             EventType::GeopoliticalStanceChanged { entity, from, to } => {
                 format!("geopolitical stance of '{entity}' changed: {from} → {to}")

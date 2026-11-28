@@ -150,7 +150,7 @@ mod tests {
     #[test]
     fn id_debug_format_is_short() {
         let id = EntityId::deterministic(42, 0);
-        let debug = format!("{:?}", id);
+        let debug = format!("{id:?}");
         assert!(debug.starts_with("EntityId("));
         assert!(debug.len() < 30); // Short form, not full UUID
     }

@@ -35,7 +35,7 @@ impl Scenario {
         toml::from_str(content).map_err(|e| {
             WorldForgeError::new(
                 ErrorCode::ScenarioInvalid,
-                format!("failed to parse scenario: {}", e),
+                format!("failed to parse scenario: {e}"),
             )
         })
     }

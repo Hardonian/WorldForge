@@ -1604,7 +1604,7 @@ impl SimulationRuntime {
             EventType::BuildingDemolished {
                 building: building.id,
                 district: district_id.to_string(),
-                remaining: remaining as u32,
+                remaining,
             },
         );
         self.record_player_event(event.clone());

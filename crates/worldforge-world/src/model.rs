@@ -92,8 +92,7 @@ impl Inventory {
                 Ok(())
             }
             None => Err(format!(
-                "insufficient {}: have {}, need {}",
-                resource, current, amount
+                "insufficient {resource}: have {current}, need {amount}"
             )),
         }
     }

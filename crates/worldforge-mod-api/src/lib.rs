@@ -109,7 +109,7 @@ impl CapabilityPolicy {
         } else {
             Err(worldforge_core::error::WorldForgeError::new(
                 worldforge_core::error::ErrorCode::ModCapabilityDenied,
-                format!("capability {:?} is not granted", cap),
+                format!("capability {cap:?} is not granted"),
             ))
         }
     }

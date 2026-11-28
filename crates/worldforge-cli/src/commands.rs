@@ -17,7 +17,7 @@ pub fn doctor() -> Result<(), WorldForgeError> {
 
     // Engine version
     let engine = EngineVersion::current();
-    println!("  Engine version:    {}", engine);
+    println!("  Engine version:    {engine}");
     print_check("Engine version", true);
 
     let toolchain = std::process::Command::new("rustc")
@@ -36,7 +36,7 @@ pub fn doctor() -> Result<(), WorldForgeError> {
     for example in &examples {
         let path = Path::new(example);
         let exists = path.exists() && path.join("world.toml").exists();
-        print_check(&format!("Example: {}", example), exists);
+        print_check(&format!("Example: {example}"), exists);
         healthy &= exists;
     }
 
@@ -49,7 +49,7 @@ pub fn doctor() -> Result<(), WorldForgeError> {
     ];
     for schema in &schemas {
         let exists = Path::new(schema).exists();
-        print_check(&format!("Schema: {}", schema), exists);
+        print_check(&format!("Schema: {schema}"), exists);
         healthy &= exists;
     }
 
@@ -113,8 +113,8 @@ pub fn run(
     println!("World Forge Simulation");
     println!("======================");
     println!("  World:  {}", path.display());
-    println!("  Seed:   {}", seed);
-    println!("  Ticks:  {}", ticks);
+    println!("  Seed:   {seed}");
+    println!("  Ticks:  {ticks}");
     println!();
 
     let mut runtime = worldforge_runtime::SimulationRuntime::load(path, seed, Some(ticks))?;
@@ -193,7 +193,7 @@ pub fn run(
         OutputFormat::Json => {
             let json = serde_json::to_string_pretty(&result).unwrap_or_default();
             println!();
-            println!("{}", json);
+            println!("{json}");
         }
         OutputFormat::Text => {}
     }
@@ -217,8 +217,8 @@ pub fn test_world(path: &Path, runs: u32, ticks: u64) -> Result<(), WorldForgeEr
     println!("World Forge Determinism Test");
     println!("============================");
     println!("  World:  {}", path.display());
-    println!("  Runs:   {}", runs);
-    println!("  Ticks:  {}", ticks);
+    println!("  Runs:   {runs}");
+    println!("  Ticks:  {ticks}");
     println!();
 
     let mut completed = 0u32;
@@ -262,23 +262,23 @@ pub fn test_world(path: &Path, runs: u32, ticks: u64) -> Result<(), WorldForgeEr
                 }
                 Err(e) => {
                     failed += 1;
-                    eprintln!("  Run {} failed: {}", run_idx, e);
+                    eprintln!("  Run {run_idx} failed: {e}");
                 }
             },
             Err(e) => {
                 failed += 1;
-                eprintln!("  Run {} load failed: {}", run_idx, e);
+                eprintln!("  Run {run_idx} load failed: {e}");
             }
         }
     }
 
     println!("Results:");
-    println!("  Runs:                  {}", runs);
-    println!("  Completed:             {}", completed);
-    println!("  Failed:                {}", failed);
-    println!("  Determinism failures:  {}", determinism_failures);
-    println!("  Invariant violations:  {}", invariant_violations);
-    println!("  Shortage scenarios:    {}", shortage_runs);
+    println!("  Runs:                  {runs}");
+    println!("  Completed:             {completed}");
+    println!("  Failed:                {failed}");
+    println!("  Determinism failures:  {determinism_failures}");
+    println!("  Invariant violations:  {invariant_violations}");
+    println!("  Shortage scenarios:    {shortage_runs}");
 
     if determinism_failures > 0 || failed > 0 || invariant_violations > 0 {
         Err(WorldForgeError::new(
@@ -344,7 +344,7 @@ pub fn package_fingerprint(path: &Path) -> Result<(), WorldForgeError> {
     } else {
         worldforge_package::inspect_package(path)?.fingerprint
     };
-    println!("{}", fingerprint);
+    println!("{fingerprint}");
     Ok(())
 }
 
@@ -551,7 +551,7 @@ pub fn replay_run(file: &Path) -> Result<(), WorldForgeError> {
 
 fn print_check(name: &str, passed: bool) {
     let icon = if passed { "✓" } else { "✗" };
-    println!("  {} {}", icon, name);
+    println!("  {icon} {name}");
 }
 
 pub fn export(
@@ -578,7 +578,7 @@ pub fn export(
             println!("Exported to: {}", out_path.display());
         }
         None => {
-            println!("{}", json);
+            println!("{json}");
         }
     }
 
@@ -970,8 +970,8 @@ pub fn benchmark(path: &Path, ticks: u64, reps: u32) -> Result<(), WorldForgeErr
     println!("World Forge Benchmark");
     println!("=====================");
     println!("  World:  {}", path.display());
-    println!("  Ticks:  {}", ticks);
-    println!("  Reps:   {}", reps);
+    println!("  Ticks:  {ticks}");
+    println!("  Reps:   {reps}");
     println!();
 
     let mut durations = Vec::new();
@@ -1009,9 +1009,9 @@ pub fn benchmark(path: &Path, ticks: u64, reps: u32) -> Result<(), WorldForgeErr
     println!("  Avg time:        {:.2}ms", avg.as_secs_f64() * 1000.0);
     println!("  Min time:        {:.2}ms", min.as_secs_f64() * 1000.0);
     println!("  Max time:        {:.2}ms", max.as_secs_f64() * 1000.0);
-    println!("  Ticks/sec:       {:.0}", ticks_per_sec);
-    println!("  Events/sec:      {:.0}", events_per_sec);
-    println!("  Avg events/run:  {}", avg_events);
+    println!("  Ticks/sec:       {ticks_per_sec:.0}");
+    println!("  Events/sec:      {events_per_sec:.0}");
+    println!("  Avg events/run:  {avg_events}");
 
     Ok(())
 }
@@ -1087,7 +1087,7 @@ pub fn analyze(
                 } else {
                     "✗ Fragile"
                 };
-                println!("  {:<35} {:>5.1}%  {}", obj, pct, status);
+                println!("  {obj:<35} {pct:>5.1}%  {status}");
             }
             println!();
 

@@ -102,19 +102,19 @@ impl Objective {
     pub fn name(&self) -> String {
         match &self.objective_type {
             ObjectiveType::MaintainInventory { resource, minimum } => {
-                format!("maintain {} ≥ {}", resource, minimum)
+                format!("maintain {resource} ≥ {minimum}")
             }
             ObjectiveType::AvoidShortage { resource } => {
-                format!("avoid {} shortage", resource)
+                format!("avoid {resource} shortage")
             }
             ObjectiveType::ReachProductionTarget { resource, target } => {
-                format!("produce {} {} total", target, resource)
+                format!("produce {target} {resource} total")
             }
             ObjectiveType::ReachInventoryTarget { resource, target } => {
-                format!("reach {} ≥ {}", resource, target)
+                format!("reach {resource} ≥ {target}")
             }
             ObjectiveType::SurviveUntilTick { tick } => {
-                format!("survive until tick {}", tick)
+                format!("survive until tick {tick}")
             }
         }
     }

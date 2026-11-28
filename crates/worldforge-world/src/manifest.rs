@@ -27,7 +27,7 @@ impl WorldManifest {
         toml::from_str(content).map_err(|e| {
             WorldForgeError::new(
                 ErrorCode::WorldManifestInvalid,
-                format!("failed to parse world.toml: {}", e),
+                format!("failed to parse world.toml: {e}"),
             )
         })
     }

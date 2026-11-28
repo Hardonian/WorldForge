@@ -166,9 +166,8 @@ fn bench_proof_chain(c: &mut Criterion) {
             BenchmarkId::new("hash_chain", event_count),
             &event_count,
             |bencher, &n| {
-                let events: Vec<Vec<u8>> = (0..n)
-                    .map(|i| format!("event_{}", i).into_bytes())
-                    .collect();
+                let events: Vec<Vec<u8>> =
+                    (0..n).map(|i| format!("event_{i}").into_bytes()).collect();
                 bencher.iter(|| {
                     let mut builder = FingerprintBuilder::new();
                     for event in &events {

@@ -218,7 +218,7 @@ mod tests {
             ErrorCode::WorldManifestInvalid,
             "missing required field 'name'",
         );
-        let msg = format!("{}", err);
+        let msg = format!("{err}");
         assert!(msg.contains("WF1001"));
         assert!(msg.contains("WORLD_MANIFEST_INVALID"));
         assert!(msg.contains("missing required field 'name'"));
